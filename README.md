@@ -53,6 +53,7 @@ Here are the details of all the Advanced RAG techniques covered in this reposito
 | Contextual RAG      | LangChain, Chromadb, Athina AI                    | Compresses retrieved documents to keep only relevant details for concise and accurate responses.| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/athina-ai/rag-cookbooks/blob/main/advanced_rag_techniques/contextual_rag.ipynb) |
 | Rewrite Retrieve Read     | LangChain, Chromadb, Athina AI                    | Improves query, retrieves better data, and generates accurate answers.| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/athina-ai/rag-cookbooks/blob/main/advanced_rag_techniques/rewrite_retrieve_read.ipynb) |
 | Unstructured RAG     | LangChain, LangGraph, FAISS, Athina AI, Unstructured                    | This method designed to handle documents that combine text, tables, and images.| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/athina-ai/rag-cookbooks/blob/main/advanced_rag_techniques/basic_unstructured_rag.ipynb) |
+| Multi-Provider Naive RAG | LangChain, ChromaDB, Athina AI, [MiniMax](https://www.minimaxi.com) | Run Naive RAG with multiple LLM providers (OpenAI, MiniMax, DeepSeek) using a shared utility. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/athina-ai/rag-cookbooks/blob/main/advanced_rag_techniques/multi_provider_naive_rag.ipynb) |
 
 ## Agentic RAG Techniques⚙️
 Here are the details of all the Agentic RAG techniques covered in this repository.
@@ -69,6 +70,27 @@ Here are the details of all the Agentic RAG techniques covered in this repositor
 A quick demo of how each notebook works:
 
 https://github.com/user-attachments/assets/c6f17961-40a1-4cca-ab1f-2c8fa3d71a7a
+
+## Supported LLM Providers
+The cookbooks support multiple LLM providers via a shared `utils/llm_provider.py` utility. Switch providers by setting the `LLM_PROVIDER` environment variable or passing the `provider` argument:
+
+| Provider | Models | API Base |
+|----------|--------|----------|
+| OpenAI | gpt-4o (default) | `https://api.openai.com/v1` |
+| [MiniMax](https://www.minimaxi.com) | MiniMax-M2.7 (default), MiniMax-M2.5, MiniMax-M2.5-highspeed | `https://api.minimax.io/v1` |
+| DeepSeek | deepseek-chat (default) | `https://api.deepseek.com` |
+
+```python
+from utils.llm_provider import get_llm
+
+# Use MiniMax M2.7 (1M context window)
+llm = get_llm(provider="minimax", model="MiniMax-M2.7", temperature=0)
+
+# Use OpenAI (default)
+llm = get_llm(provider="openai")
+```
+
+See the [Multi-Provider Naive RAG](advanced_rag_techniques/multi_provider_naive_rag.ipynb) notebook for a complete example.
 
 ## Getting Started🛠️
 First, clone this repository by using the following command:
